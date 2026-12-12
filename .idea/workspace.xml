@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="817a7c8e-1803-46b7-9a1c-97c190d67f10" name="Changes" comment="Add project classes and their tests">
+    <list default="true" id="817a7c8e-1803-46b7-9a1c-97c190d67f10" name="Changes" comment="Finish Address class">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Address.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Address.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/AddressTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/AddressTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,7 +98,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Add project classes and their tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="Add project classes and their tests" />
+    <MESSAGE value="Finish Address class" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finish Address class" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
