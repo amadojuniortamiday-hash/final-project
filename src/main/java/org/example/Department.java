@@ -17,8 +17,7 @@ public class Department {
     /**
      * Checks whether a department name is non-empty and contains only letters and spaces.
      * @param departmentName the department name to validate
-     * @return true if the department name is valid,
-     *         otherwise false
+     * @return true if the department name is valid, otherwise false
      */
     public static boolean isDepartmentNameValid(String departmentName) {
 
