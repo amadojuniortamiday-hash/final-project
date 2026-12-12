@@ -9,7 +9,6 @@ import util.Util;
 @ToString
 @EqualsAndHashCode
 public class Department {
-
     private String departmentId;
     private String departmentName;
     @Getter private static int nextId = 1;
@@ -20,19 +19,16 @@ public class Department {
      * @return true if the department name is valid, otherwise false
      */
     public static boolean isDepartmentNameValid(String departmentName) {
-
         if (departmentName == null ||
                 departmentName.trim().isEmpty()) {
             return false;
         }
-
         for (int i = 0; i < departmentName.length(); i++) {
             char c = departmentName.charAt(i);
             if (!Character.isLetter(c) && c != ' ') {
                 return false;
             }
         }
-
         return true;
     }
 
