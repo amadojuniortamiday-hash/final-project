@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="817a7c8e-1803-46b7-9a1c-97c190d67f10" name="Changes" comment="Finish Address class">
+    <list default="true" id="817a7c8e-1803-46b7-9a1c-97c190d67f10" name="Changes" comment="Finish province enum">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/org/example/AddressTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/AddressTest.java" afterDir="false" />
     </list>
@@ -50,6 +50,7 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.AddressTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -63,6 +64,21 @@
   }
 }]]></component>
   <component name="RunManager">
+    <configuration name="AddressTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="final-project" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.example.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.example" />
+      <option name="MAIN_CLASS_NAME" value="org.example.AddressTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration default="true" type="JetRunConfigurationType">
       <module name="final-project" />
       <method v="2">
@@ -74,6 +90,11 @@
       <option name="filePath" />
       <method v="2" />
     </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.AddressTest" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
@@ -99,7 +120,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Add project classes and their tests" />
     <MESSAGE value="Finish Address class" />
-    <option name="LAST_COMMIT_MESSAGE" value="Finish Address class" />
+    <MESSAGE value="Finish province enum" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finish province enum" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
