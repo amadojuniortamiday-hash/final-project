@@ -14,7 +14,7 @@ public class Department {
     @Getter private static int nextId = 1;
 
     /**
-     * Checks whether a department name is non-empty and contains only letters and spaces.
+     * Checks whether a department name is non-empty and contains only letters and spaces
      * @param departmentName the department name to validate
      * @return true if the department name is valid, otherwise false
      */
@@ -34,7 +34,7 @@ public class Department {
     }
 
     /**
-     * Initializes a department with an automatically generated ID and a formatted name if the name is valid.
+     * Initializes a department with an automatically generated ID and a formatted name if the name is valid
      * @param departmentName the name of the department
      */
     public Department(String departmentName) {
@@ -47,7 +47,7 @@ public class Department {
     }
 
     /**
-     * Updates the department name if it is valid and converts it to title case.
+     * Updates the department name if it is valid and converts it to title case
      * @param departmentName the new department name
      */
     public void setDepartmentName(String departmentName) {
