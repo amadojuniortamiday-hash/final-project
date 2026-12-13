@@ -1,112 +1,187 @@
 package org.example;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class AddressTest {
 
-    private Address address = new Address(
-            123, "Main Street", "Montreal",
-            Province.QC, "A1B2C3");
-
     @Test
-    public void testConstructorValid() {
-        assertEquals(123, address.getStreetNo());
-        assertEquals("Main Street", address.getStreet());
-        assertEquals("Montreal", address.getCity());
-        assertEquals(Province.QC, address.getProvince());
-        assertEquals("A1B2C3", address.getPostalCode());
+    void testConstructor_validAddress() {
+        Address result = new Address(
+                100, "Main Street", "Montreal",
+                Province.QC, "A1B2C3");
+
+        Assertions.assertEquals(100, result.getStreetNo());
+        Assertions.assertEquals("Main Street", result.getStreet());
+        Assertions.assertEquals("Montreal", result.getCity());
+        Assertions.assertEquals(Province.QC, result.getProvince());
+        Assertions.assertEquals("A1B2C3", result.getPostalCode());
     }
 
     @Test
-    public void testConstructorLowercase() {
-        Address result = new Address(
-                123, "Main Street", "Montreal",
-                Province.QC, "a1b2c3");
+    void testConstructor_lowercasePostalCode() {
+        String input = "a1b2c3";
+        String expected = "A1B2C3";
 
-        assertEquals("A1B2C3", result.getPostalCode());
+        Address address = new Address(
+                100, "Main Street", "Montreal",
+                Province.QC, input);
+
+        String result = address.getPostalCode();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testConstructorInvalid() {
+    void testConstructor_invalidPostalCode() {
         Address result = new Address(
-                123, "Main Street", "Montreal",
+                100, "Main Street", "Montreal",
                 Province.QC, "123456");
 
-        assertEquals(0, result.getStreetNo());
-        assertNull(result.getStreet());
-        assertNull(result.getCity());
-        assertNull(result.getProvince());
-        assertNull(result.getPostalCode());
+        Assertions.assertEquals(0, result.getStreetNo());
+        Assertions.assertEquals(null, result.getStreet());
+        Assertions.assertEquals(null, result.getCity());
+        Assertions.assertEquals(null, result.getProvince());
+        Assertions.assertEquals(null, result.getPostalCode());
     }
 
     @Test
-    public void testConstructorNull() {
-        Address result = new Address(
-                123, "Main Street", "Montreal",
-                Province.QC, null);
+    void testConstructor_nullPostalCode() {
+        String input = null;
+        String expected = null;
 
-        assertNull(result.getPostalCode());
+        Address address = new Address(
+                100, "Main Street", "Montreal",
+                Province.QC, input);
+
+        String result = address.getPostalCode();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testPostalCodeUppercase() {
-        assertTrue(Address.isPostalCodeValid("A1B2C3"));
+    void testIsPostalCodeValid_uppercase() {
+        String input = "A1B2C3";
+        boolean expected = true;
+        boolean result = Address.isPostalCodeValid(input);
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testPostalCodeLowercase() {
-        assertTrue(Address.isPostalCodeValid("a1b2c3"));
+    void testIsPostalCodeValid_lowercase() {
+        String input = "a1b2c3";
+        boolean expected = true;
+        boolean result = Address.isPostalCodeValid(input);
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testPostalCodeLength() {
-        assertFalse(Address.isPostalCodeValid("A1B2"));
-        assertFalse(Address.isPostalCodeValid("A1B2C3D4"));
+    void testIsPostalCodeValid_invalidLength() {
+        String input1 = "A1B2C";
+        String input2 = "A1B2C34";
+        boolean expected = false;
+
+        boolean result1 = Address.isPostalCodeValid(input1);
+        boolean result2 = Address.isPostalCodeValid(input2);
+
+        Assertions.assertEquals(expected, result1);
+        Assertions.assertEquals(expected, result2);
     }
 
     @Test
-    public void testPostalCodeFormat() {
-        assertFalse(Address.isPostalCodeValid("123456"));
-        assertFalse(Address.isPostalCodeValid("ABCDEF"));
-        assertFalse(Address.isPostalCodeValid("A1B2C!"));
+    void testIsPostalCodeValid_invalidFormat() {
+        String input1 = "ABCDEF";
+        String input2 = "123456";
+        String input3 = "A1B2C!";
+        boolean expected = false;
+
+        Assertions.assertEquals(expected,
+                Address.isPostalCodeValid(input1));
+
+        Assertions.assertEquals(expected,
+                Address.isPostalCodeValid(input2));
+
+        Assertions.assertEquals(expected,
+                Address.isPostalCodeValid(input3));
     }
 
     @Test
-    public void testPostalCodeEmpty() {
-        assertFalse(Address.isPostalCodeValid(""));
+    void testIsPostalCodeValid_emptyString() {
+        String input = "";
+        boolean expected = false;
+        boolean result = Address.isPostalCodeValid(input);
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testPostalCodeNull() {
-        assertFalse(Address.isPostalCodeValid(null));
+    void testIsPostalCodeValid_nullString() {
+        String input = null;
+        boolean expected = false;
+        boolean result = Address.isPostalCodeValid(input);
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testSetPostalCodeValid() {
-        address.setPostalCode("D4E5F6");
+    void testSetPostalCode_validCode() {
+        Address address = new Address(
+                100, "Main Street", "Montreal",
+                Province.QC, "A1B2C3");
 
-        assertEquals("D4E5F6", address.getPostalCode());
+        String input = "D4E5F6";
+        String expected = "D4E5F6";
+
+        address.setPostalCode(input);
+        String result = address.getPostalCode();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testSetPostalCodeLowercase() {
-        address.setPostalCode("d4e5f6");
+    void testSetPostalCode_lowercaseCode() {
+        Address address = new Address(
+                100, "Main Street", "Montreal",
+                Province.QC, "A1B2C3");
 
-        assertEquals("D4E5F6", address.getPostalCode());
+        String input = "d4e5f6";
+        String expected = "D4E5F6";
+
+        address.setPostalCode(input);
+        String result = address.getPostalCode();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testSetPostalCodeInvalid() {
-        address.setPostalCode("123456");
+    void testSetPostalCode_invalidCode() {
+        Address address = new Address(
+                100, "Main Street", "Montreal",
+                Province.QC, "A1B2C3");
 
-        assertEquals("A1B2C3", address.getPostalCode());
+        String input = "123456";
+        String expected = "A1B2C3";
+
+        address.setPostalCode(input);
+        String result = address.getPostalCode();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testSetPostalCodeNull() {
-        address.setPostalCode(null);
+    void testSetPostalCode_nullCode() {
+        Address address = new Address(
+                100, "Main Street", "Montreal",
+                Province.QC, "A1B2C3");
 
-        assertEquals("A1B2C3", address.getPostalCode());
+        String input = null;
+        String expected = "A1B2C3";
+
+        address.setPostalCode(input);
+        String result = address.getPostalCode();
+
+        Assertions.assertEquals(expected, result);
     }
 }

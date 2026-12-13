@@ -4,10 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="817a7c8e-1803-46b7-9a1c-97c190d67f10" name="Changes" comment="Finish Department testing">
+    <list default="true" id="817a7c8e-1803-46b7-9a1c-97c190d67f10" name="Changes" comment="Finish Util class">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Department.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Department.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/util/Util.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/util/Util.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/AddressTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/AddressTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/DepartmentTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/DepartmentTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/util/UtilTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/util/UtilTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -131,7 +132,8 @@
     <MESSAGE value="Finish Address testing" />
     <MESSAGE value="Finish Department class" />
     <MESSAGE value="Finish Department testing" />
-    <option name="LAST_COMMIT_MESSAGE" value="Finish Department testing" />
+    <MESSAGE value="Finish Util class" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finish Util class" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

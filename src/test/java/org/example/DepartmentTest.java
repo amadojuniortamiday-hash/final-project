@@ -1,96 +1,168 @@
 package org.example;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
 
 public class DepartmentTest {
-    private Department department = new Department("Math");
 
     @Test
-    public void testConstructorValid() {
-        assertEquals("Math", department.getDepartmentName());
-        assertNotNull(department.getDepartmentId());
+    void testConstructor_validName() {
+        String input = "Science";
+        String expected = "Science";
+
+        Department department = new Department(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testConstructorLowercase() {
-        Department result = new Department("computer science");
+    void testConstructor_lowercaseName() {
+        String input = "computer science";
+        String expected = "Computer Science";
 
-        assertEquals("Computer Science",
-                result.getDepartmentName());
+        Department department = new Department(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testConstructorInvalid() {
-        Department result = new Department("Math123");
+    void testConstructor_invalidName() {
+        String input = "Science123";
+        String expected = null;
 
-        assertNull(result.getDepartmentName());
-        assertNull(result.getDepartmentId());
+        Department department = new Department(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(null,
+                department.getDepartmentId());
     }
 
     @Test
-    public void testConstructorId() {
-        Department second = new Department("Science");
+    void testConstructor_automaticId() {
+        int input = Department.getNextId();
+        String expected = String.format("D%02d", input);
 
-        assertNotEquals(department.getDepartmentId(),
-                second.getDepartmentId());
+        Department department = new Department("Science");
+        String result = department.getDepartmentId();
+
+        Assertions.assertEquals(expected, result);
+        Assertions.assertEquals(input + 1,
+                Department.getNextId());
     }
 
     @Test
-    public void testDepartmentNameValid() {
-        assertTrue(Department.isDepartmentNameValid("Math"));
+    void testIsDepartmentNameValid_letters() {
+        String input = "Science";
+        boolean expected = true;
+
+        boolean result =
+                Department.isDepartmentNameValid(input);
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testDepartmentNameSpaces() {
-        assertTrue(Department.isDepartmentNameValid(
-                "Computer Science"));
+    void testIsDepartmentNameValid_spaces() {
+        String input = "Computer Science";
+        boolean expected = true;
+
+        boolean result =
+                Department.isDepartmentNameValid(input);
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testDepartmentNameNumbers() {
-        assertFalse(Department.isDepartmentNameValid("Math123"));
+    void testIsDepartmentNameValid_digits() {
+        String input = "Science123";
+        boolean expected = false;
+
+        boolean result =
+                Department.isDepartmentNameValid(input);
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testDepartmentNameSpecialCharacters() {
-        assertFalse(Department.isDepartmentNameValid("Math!"));
-        assertFalse(Department.isDepartmentNameValid("Math-Science"));
+    void testIsDepartmentNameValid_specialCharacters() {
+        String input = "Science@";
+        boolean expected = false;
+
+        boolean result =
+                Department.isDepartmentNameValid(input);
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testDepartmentNameEmpty() {
-        assertFalse(Department.isDepartmentNameValid(""));
-        assertFalse(Department.isDepartmentNameValid("   "));
-        assertFalse(Department.isDepartmentNameValid(null));
+    void testIsDepartmentNameValid_emptyName() {
+        String input1 = "";
+        String input2 = "   ";
+        String input3 = null;
+        boolean expected = false;
+
+        Assertions.assertEquals(expected,
+                Department.isDepartmentNameValid(input1));
+
+        Assertions.assertEquals(expected,
+                Department.isDepartmentNameValid(input2));
+
+        Assertions.assertEquals(expected,
+                Department.isDepartmentNameValid(input3));
     }
 
     @Test
-    public void testSetDepartmentNameValid() {
-        department.setDepartmentName("Science");
+    void testSetDepartmentName_validName() {
+        Department department = new Department("Science");
 
-        assertEquals("Science", department.getDepartmentName());
+        String input = "Mathematics";
+        String expected = "Mathematics";
+
+        department.setDepartmentName(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testSetDepartmentNameLowercase() {
-        department.setDepartmentName("computer science");
+    void testSetDepartmentName_lowercaseName() {
+        Department department = new Department("Science");
 
-        assertEquals("Computer Science",
-                department.getDepartmentName());
+        String input = "computer science";
+        String expected = "Computer Science";
+
+        department.setDepartmentName(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testSetDepartmentNameInvalid() {
-        department.setDepartmentName("Science123");
+    void testSetDepartmentName_invalidName() {
+        Department department = new Department("Science");
 
-        assertEquals("Math", department.getDepartmentName());
+        String input = "Math123";
+        String expected = "Science";
+
+        department.setDepartmentName(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
     }
 
     @Test
-    public void testSetDepartmentNameNull() {
-        department.setDepartmentName(null);
+    void testSetDepartmentName_nullName() {
+        Department department = new Department("Science");
 
-        assertEquals("Math", department.getDepartmentName());
+        String input = null;
+        String expected = "Science";
+
+        department.setDepartmentName(input);
+        String result = department.getDepartmentName();
+
+        Assertions.assertEquals(expected, result);
     }
 }
