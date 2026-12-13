@@ -4,9 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="817a7c8e-1803-46b7-9a1c-97c190d67f10" name="Changes" comment="Finish UtilTest and modify AddressTest and DepartmentTest">
+    <list default="true" id="817a7c8e-1803-46b7-9a1c-97c190d67f10" name="Changes" comment="Finish Assignment class">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/org/example/Assignment.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/org/example/Assignment.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/example/AssignmentTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/example/AssignmentTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -132,7 +132,8 @@
     <MESSAGE value="Finish Department testing" />
     <MESSAGE value="Finish Util class" />
     <MESSAGE value="Finish UtilTest and modify AddressTest and DepartmentTest" />
-    <option name="LAST_COMMIT_MESSAGE" value="Finish UtilTest and modify AddressTest and DepartmentTest" />
+    <MESSAGE value="Finish Assignment class" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finish Assignment class" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
